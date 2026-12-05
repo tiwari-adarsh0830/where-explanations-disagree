@@ -1872,6 +1872,13 @@ function showTour(k) {
 }
 let lastCond = state.cond;
 // ---- Figure export: each card as a standalone SVG (light theme, charts + legends + key numbers; titles, hints, notes and controls left out for the paper caption) ----
+// the page font as data URLs, fetched once on load, so every exported SVG carries IBM Plex Sans and renders with the widths it was laid out in
+let EXPORT_FONT_CSS = "";
+Promise.all([400, 500, 600, 700].map(w => fetch(`fonts/ibm-plex-sans-latin-${w}-normal.woff2`).then(r => r.ok ? r.arrayBuffer() : null).then(buf => {
+  if (!buf) return "";
+  let bin = ""; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return `@font-face { font-family: "IBM Plex Sans"; font-weight: ${w}; font-style: normal; src: url(data:font/woff2;base64,${btoa(bin)}) format("woff2"); }`;
+}).catch(() => ""))).then(css => { EXPORT_FONT_CSS = css.join("\n"); });
 const EXPORT_SKIP = ".why a, h2, .hint, .t4note, details, .empty, button, select, input, label, .seg, .ctl, .t3controls, .t6controls, .methodrow, #tip, .svgbtn, .swipehint";
 function exportCard(card) {
   const root = document.documentElement, oldTheme = root.getAttribute("data-theme");
@@ -1883,6 +1890,7 @@ function exportCard(card) {
     out.setAttribute("xmlns", NS); out.setAttribute("width", W); out.setAttribute("height", Hh); out.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
     const el = (tag, attrs, parent = out) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.appendChild(e); return e; };
     const title = card.querySelector("h2"); el("title", {}).textContent = title ? title.textContent : card.id;
+    if (EXPORT_FONT_CSS) el("style", {}).textContent = "/* IBM Plex Sans, SIL Open Font License 1.1 */\n" + EXPORT_FONT_CSS;
     el("desc", {}).textContent = `Where Explanations Disagree (${TASK_KEY === "gt" ? "greater-than" : "IOI"}). State: ${location.href}`;
     const csRoot = getComputedStyle(card);
     el("rect", { x: 0, y: 0, width: W, height: Hh, fill: csRoot.backgroundColor });
@@ -1973,6 +1981,12 @@ function exportCard(card) {
     render();
   }
 }
+// a label with a surface-colored halo, drawn as two text elements (halo underneath, then the label) instead of paint-order, so exported SVGs look the same in every renderer
+function haloText(parent, x, y, anchor, fill, weight, txt) {
+  for (const halo of [true, false]) parent.append("text").attr("x", x).attr("y", y).attr("text-anchor", anchor).attr("aria-hidden", halo ? "true" : null)
+    .style("fill", halo ? "var(--surface)" : fill).style("stroke", halo ? "var(--surface)" : null).style("stroke-width", halo ? 3 : null).style("stroke-linejoin", halo ? "round" : null)
+    .style("font-weight", weight).text(txt);
+}
 // ---------- rank slopegraphs: patching rank → each method's rank, heads in either top 15 ----------
 const SLOPE_K = 15;
 function drawSlopes() {
@@ -1980,7 +1994,7 @@ function drawSlopes() {
   const ms = METHODS.filter(m => m.grid !== false && m.key !== "truth" && !m.cell && !m.baseline);
   const pr = stats.rank.truth, width = el.node().clientWidth, gap = 26;
   const cols = width >= 1000 ? 4 : width >= 520 ? 2 : 1, W = Math.floor((width - (cols - 1) * gap) / cols);
-  const Hh = Math.round(Math.min(340, Math.max(260, W * 1.15))), m = { l: 34, r: 34, t: 26, b: 10 };
+  const Hh = Math.round(Math.min(350, Math.max(270, W * 1.15))), m = { l: 34, r: 34, t: 36, b: 18 };
   const y = d3.scaleLog().domain([1, 144]).range([m.t, Hh - m.b]), xl = m.l, xr = W - m.r;
   const ticks = [1, 2, 5, 10, 20, 50, 144];
   const kind = (a, b) => b >= 2 * a ? "under" : a >= 2 * b ? "over" : "agree";   // a = patching rank, b = method rank; "under": the method ranks it at least 2× lower
@@ -2011,9 +2025,11 @@ function drawSlopes() {
       const i = state.sel, g = svg.append("g").attr("pointer-events", "none");
       g.append("path").attr("d", path(i)).attr("fill", "none").attr("stroke", "var(--surface)").attr("stroke-width", 6);
       g.append("path").attr("d", path(i)).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2.6).attr("stroke-linecap", "round");
-      for (const [x, r, anchor, dx] of [[xl, pr[i], "start", 6], [xr, mr[i], "end", -6]]) {
+      for (const [x, r, other, anchor, dx] of [[xl, pr[i], mr[i], "start", 6], [xr, mr[i], pr[i], "end", -6]]) {
+        // the label goes on the side of the point away from its own line: above when the line heads down, below when it heads up
+        const up = other >= r, ly = up ? (y(r) - 7 < m.t - 10 ? y(r) + 15 : y(r) - 7) : (y(r) + 15 > Hh - 2 ? y(r) - 7 : y(r) + 15);
         g.append("circle").attr("cx", x).attr("cy", y(r)).attr("r", 4).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 1.5);
-        g.append("text").attr("x", x + dx).attr("y", y(r) + (r <= 2 ? 14 : -7)).attr("text-anchor", anchor).style("fill", "var(--ink)").style("font-weight", 600).style("stroke", "var(--surface)").style("stroke-width", 3).style("paint-order", "stroke").text(`${lab(i)} · ${r}`);
+        haloText(g, x + dx, ly, anchor, "var(--ink)", 600, `${lab(i)} · ${r}`);
       }
     }
     svg.append("g").selectAll("path").data([...new Set([...pool, ...(state.sel != null ? [state.sel] : [])])]).join("path").attr("class", "hit")
@@ -2088,11 +2104,9 @@ function drawPCA() {
   lbl.forEach(({ k, i, px, py }) => {
     const [lx, ly] = R.load[i], tx = x(lx * aLen), ty = y(ly * aLen), isP = k === "truth", c = isP ? "ink" : "ink-2";
     ga.append("line").attr("x1", x(0)).attr("y1", y(0)).attr("x2", tx).attr("y2", ty).attr("stroke", `var(--${c})`).attr("stroke-width", isP ? 2.4 : 1.6).attr("marker-end", `url(#pcaarrow-${c})`);
-    ga.append("text").attr("x", px).attr("y", py).attr("text-anchor", lx >= 0 ? "start" : "end").style("fill", `var(--${c})`).style("font-weight", isP ? 700 : 600)
-      .style("stroke", "var(--surface)").style("stroke-width", 3).style("paint-order", "stroke").text(isP ? "Act. patching" : name(k));
+    haloText(ga, px, py, lx >= 0 ? "start" : "end", `var(--${c})`, isP ? 700 : 600, isP ? "Act. patching" : name(k));
   });
-  if (state.sel != null) svg.append("text").attr("x", x(R.scores[state.sel][0]) + 9).attr("y", y(R.scores[state.sel][1]) - 8).style("fill", "var(--ink)").style("font-weight", 600)
-    .style("stroke", "var(--surface)").style("stroke-width", 3).style("paint-order", "stroke").text(lab(state.sel));
+  if (state.sel != null) haloText(svg, x(R.scores[state.sel][0]) + 9, y(R.scores[state.sel][1]) - 8, "start", "var(--ink)", 600, lab(state.sel));
   const del = d3.Delaunay.from(d3.range(NH), i => x(R.scores[i][0]), i => y(R.scores[i][1]));
   svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", Hh - m.t - m.b).attr("fill", "transparent").style("cursor", "pointer")
     .on("mousemove", ev => { const [px, py] = d3.pointer(ev), i = del.find(px, py);

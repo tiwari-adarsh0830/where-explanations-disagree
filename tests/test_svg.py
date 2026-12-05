@@ -30,6 +30,8 @@ with sync_playwright() as p:
             bgfill = root.find(f"{NS}rect").get("fill")
             problems = []
             if "var(--" in txt: problems.append("unresolved CSS variable")
+            if "@font-face" not in txt: problems.append("page font not embedded")
+            if "paint-order" in txt: problems.append("uses paint-order (not supported by every renderer)")
             if bgfill.replace(" ", "") != "rgb(255,255,255)": problems.append(f"background {bgfill} is not the light surface (--surface, #ffffff)")
             if n_svg + n_txt == 0: problems.append("empty")
             for t in ("Save SVG", "Table view"):
