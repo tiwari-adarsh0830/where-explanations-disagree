@@ -143,12 +143,21 @@ The result is mixed, and we report it that way:
 
 The page shows this comparison as a table under the contrast table on the assumption-check card, with one verdict per check and model under the same rule (checked in order: breaks even where the method agrees, separates when both the count test and the corrected test are below 0.05, points the right way when misranked heads break more often and one test is below 0.1, leans the right way when no test is). So across two model sizes: no-partners breaks everywhere; linearity and "acts at the final token" point the right way in every IOI test but rest on few heads; whether DLA and "reads IO" fail only where those methods disagree depends on the model; nothing separates in greater-than in either model.
 
+## Two views added for the presentation (Dec 4)
+
+Both re-encode ranks the page already computes, so they add no new measurements.
+
+- **Slopegraphs:** for each method, every head in its top 15 or patching's top 15, from its patching rank to its rank under the method, on log axes, colored by the same 2× rule the assumption checks use. Default IOI setting: final-token attention ranks 9 of patching's top 15 at least 2× lower, attention at the best pair 9, DLA 8, attribution patching 3.
+- **PCA of the five rank vectors:** on IOI (default setting) the first two components keep 65% and 20% of the variance, and the arrows reproduce every correlation between two scores to within 0.19. The first component is importance to every score. The second puts final-token attention and DLA on one side and patching, attribution patching and best-pair attention on the other, and the circuit stages fall along it from early (patching side) to late (DLA side), which matches the assumption checks: early heads act before the final token. On greater-than the components keep 64% and 13% (error 0.17) and only DLA points away from patching. This is a description of how the scores co-vary over heads, not a test. We used PCA rather than t-SNE or UMAP so that directions and distances stay readable, and the ranks themselves rather than each method's gap to patching, because the gaps share the patching rank and correlate about 0.5 from that alone: with the method ranks shuffled over heads 2,000 times, the correlation between final-token attention's and DLA's gaps averages 0.50 (maximum 0.69), against 0.85 observed (`pipeline/check_rank_gap_null.py`, 57 heads in a top 30).
+
+Related: Visagreement (Silva et al. 2025) studies where explanation methods disagree for tabular models, and Krishna et al. (2022) frame it as the disagreement problem. We ask the same question for attention heads, where patching gives a reference to compare against.
+
 ## Main references
 
 - Wang et al. 2023, *Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small*
 - Hanna, Liu & Variengien 2023, *How does GPT-2 compute greater-than?* (NeurIPS)
 - Vig 2019, *A Multiscale Visualization of Attention in the Transformer Model* (BertViz)
-- Silva et al. 2025, *Visagreement: Visualizing and Exploring Explanations (Dis)Agreement* (IEEE VIS)
+- Silva et al. 2025, *Visagreement: Visualizing and Exploring Explanations (Dis)Agreement* (IEEE TVCG 31(10))
 - Vaidyanathan et al. 2026, *The Curse of Multiple Mediators: Hidden Interaction Effects in Activation Patching*
 - Zhang & Nanda 2024, *Towards Best Practices of Activation Patching in Language Models: Metrics and Methods* (ICLR)
 - Heimersheim & Nanda 2024, *How to use and interpret activation patching*
@@ -165,7 +174,7 @@ How our results sit against these: each single diagnostic we run has precedent (
 
 ## License
 
-Our code (pipeline, page, tests) and results are under the MIT License, see `LICENSE`. Files we did not write keep their own terms: the IOI lists (MIT) and the greater-than nouns are described in `data/NOTICE.md`, and `tests/d3.min.js` is d3 (ISC License, text in `tests/LICENSE-d3.txt`). The page itself loads d3 from a CDN.
+Our code (pipeline, page, tests) and results are under the MIT License, see `LICENSE`. Files we did not write keep their own terms: the IOI lists (MIT) and the greater-than nouns are described in `data/NOTICE.md`, and d3 (`tests/d3.min.js` and `frontend/vendor/d3.min.js`) is under the ISC License (text in `tests/LICENSE-d3.txt` and `frontend/vendor/LICENSE-d3.txt`). The page's font, IBM Plex Sans (`frontend/fonts/`), is under the SIL Open Font License 1.1 (`frontend/fonts/OFL.txt`).
 
 ## AI use
 

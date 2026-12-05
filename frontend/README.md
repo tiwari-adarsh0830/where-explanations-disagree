@@ -12,11 +12,13 @@ To run it, serve the repo root and open the frontend folder:
 python3 -m http.server 8000
 ```
 
-Then go to http://localhost:8000/frontend/ (or http://localhost:8000/frontend/?task=gt for greater-than). Opening the file directly doesn't work because browsers block loading the JSON from a `file://` page. D3 comes from a CDN, so you need internet.
+Then go to http://localhost:8000/frontend/ (or http://localhost:8000/frontend/?task=gt for greater-than). Opening the file directly doesn't work because browsers block loading the JSON from a `file://` page. D3 (`vendor/d3.min.js`, ISC License) and the IBM Plex Sans font (`fonts/`, SIL Open Font License, text in `fonts/OFL.txt`) are in the repo, so the page works without internet once it is served.
 
 What's there so far:
 
 - **Grids:** one layer by head grid per method (attention at the final token, attention at its best position, DLA, attribution patching, activation patching), colored by rank or by signed value.
+- **How each method reorders the top heads:** four slopegraphs, one per method, joining each head's patching rank (left) to its rank under the method (right) for the heads in either top 15, on log axes. Lines at least 2× apart (the rule the assumption checks use) are red when the method ranks the head lower and blue when higher. The readout counts both kinds.
+- **Which methods rank the heads alike:** a PCA biplot of the five rank vectors (four methods and patching, as standardized −log₂ ranks). Heads are dots in stage colors, scores are arrows, and the angle between two arrows approximates how their ranks correlate. The readout gives the variance the two components keep and the largest error of the arrows; next to it is the correlation matrix they approximate. We project the ranks themselves rather than each method's gap to patching because the gaps share the patching rank, which by itself makes them correlate (about 0.5 when the method ranks are shuffled).
 - **Rank scatter:** any method's rank against patching rank, so heads far from the diagonal are the ones the method gets wrong. Value-weighted attention and two baselines (layer number, head activity) are also available here, and the readout always shows the baselines for scale.
 - **Where a head looks:** the selected head's full token by token attention for any template and name order, raw or value-weighted, with the six scored positions outlined.
 - **Where attention should be read:** a map of how well attention at every query/key position agrees with patching (IOI positions by role, greater-than every token pair). Click a cell to put that position in the rank scatter. Reads `../results/attn_map.json` (or `../results/gt/attn_map.json`).
@@ -33,6 +35,7 @@ What's there so far:
 - **Notes on every view:** each card has a "What this view shows and leaves out" section (unit, evidence, scope, whether it is causal, what it leaves out, where it can mislead).
 - **Start here and the guided tour:** a short intro with the main findings (computed from the data on load) and a step-by-step tour for each task.
 - **Shareable links:** the address bar keeps the selected head, method, patching setting and filters, so a link reopens the same view (for example `?head=5.5&ref=denoise_abc`). Adding `#` and a card id opens the page at that card (for example `?head=9.9&pair=9.9,10.7#interact`).
+- **Present mode:** the button next to the title hides the explanations, notes and intro and enlarges the type, for a projector. Card explanations otherwise show two lines with a "more" link.
 - **Save SVG:** every card has a button that downloads it as a standalone SVG for the paper: light theme whatever the page is showing, charts with their colors written in (no stylesheet needed), legends, axis labels and key numbers as real text, cropped to the content. The title, explanation, notes and controls are left out so the caption can carry them. The file's `<desc>` holds the page's link, so the exact state can be reopened. It converts to PDF with cairosvg or Inkscape.
 
 The name order filter (pooled, BABA, ABBA, IOI only) and the patching setting change every view at once, except the assumption checks, which always use the main patching setting (noising with the task's main corruption) because that is what `pipeline/diagnostics.py` measured.

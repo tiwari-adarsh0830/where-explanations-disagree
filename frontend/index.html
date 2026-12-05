@@ -4,51 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Explanations Disagree</title>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* IBM Plex Sans, SIL Open Font License 1.1 (fonts/OFL.txt) */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); }
 :root {
   color-scheme: light;
-  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6e6c68; --link: #2167c0;
-  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10); --other: #c3c2b7;
+  --page: #f3f5f7; --surface: #ffffff; --ink: #16202a; --ink-2: #3f4b57; --muted: #5d6976; --link: #1f63b8;
+  --grid: #e3e8ee; --axis: #c3ccd5; --border: rgba(22,32,42,0.11); --other: #c3ccd5;
+  --holds: #2d7a4b; --partly: #94600e; --breaks: #b0362c; --holds-bg: #e6f2ea; --partly-bg: #f8eedc; --breaks-bg: #f8e4e1;
   --early: #2a78d6; --middle: #eb6834; --late: #1baf7a;
-  --div-neg: #e34948; --div-mid: #f0efec; --div-pos: #2a78d6;
-  --ring: #0b0b0b; --marker-fill: #ffffff;
+  --div-neg: #e34948; --div-mid: #eef1f4; --div-pos: #2a78d6;
+  --ring: #16202a; --marker-fill: #ffffff;
   --q1: #cde2fb; --q2: #9ec5f4; --q3: #5598e7; --q4: #256abf; --q5: #0d366b;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781; --link: #6da7ec;
-    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10); --other: #52514e;
+    --page: #0f141a; --surface: #171e26; --ink: #e7ecf1; --ink-2: #b6c0cb; --muted: #8c98a5; --link: #7cb0ee;
+    --grid: #26303b; --axis: #36424f; --border: rgba(231,236,241,0.11); --other: #4a5663;
+    --holds: #62bd86; --partly: #dfa64e; --breaks: #ec8075; --holds-bg: #183324; --partly-bg: #3a2c14; --breaks-bg: #3d1f1c;
     --early: #3987e5; --middle: #d95926; --late: #199e70;
-    --div-neg: #e66767; --div-mid: #383835; --div-pos: #3987e5;
-    --ring: #f0efec; --marker-fill: #1a1a19;
+    --div-neg: #e66767; --div-mid: #2e3844; --div-pos: #3987e5;
+    --ring: #e7ecf1; --marker-fill: #171e26;
     --q1: #0d366b; --q2: #184f95; --q3: #2a78d6; --q4: #6da7ec; --q5: #cde2fb;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781; --link: #6da7ec;
-  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10); --other: #52514e;
+  --page: #0f141a; --surface: #171e26; --ink: #e7ecf1; --ink-2: #b6c0cb; --muted: #8c98a5; --link: #7cb0ee;
+  --grid: #26303b; --axis: #36424f; --border: rgba(231,236,241,0.11); --other: #4a5663;
+  --holds: #62bd86; --partly: #dfa64e; --breaks: #ec8075; --holds-bg: #183324; --partly-bg: #3a2c14; --breaks-bg: #3d1f1c;
   --early: #3987e5; --middle: #d95926; --late: #199e70;
-  --div-neg: #e66767; --div-mid: #383835; --div-pos: #3987e5;
-  --ring: #f0efec; --marker-fill: #1a1a19;
+  --div-neg: #e66767; --div-mid: #2e3844; --div-pos: #3987e5;
+  --ring: #e7ecf1; --marker-fill: #171e26;
   --q1: #0d366b; --q2: #184f95; --q3: #2a78d6; --q4: #6da7ec; --q5: #cde2fb;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink);
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  font: 14.5px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-feature-settings: "tnum" 1; }
 main { max-width: 1320px; margin: 0 auto; padding: 24px 16px 48px; }
-h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
-h2 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
-.sub { color: var(--ink-2); margin: 0 0 16px; max-width: 900px; }
-.hint { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.015em; }
+h2 { font-size: 17px; line-height: 1.3; margin: 0 0 4px; font-weight: 600; letter-spacing: -0.005em; }
+.sub { color: var(--ink-2); margin: 0 0 18px; max-width: 78ch; font-size: 15px; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; max-width: 86ch; }
+.hint.clamp { margin-bottom: 2px; }
+.hint.clamp:not(.open) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.morebtn { display: block; font: inherit; font-size: 12px; color: var(--link); background: none; border: 0; padding: 0; margin: 0 0 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.morebtn[hidden] { display: none; }
+.titlerow { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+#presentbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+body.present { font-size: 16px; }
+body.present main { max-width: 1440px; }
+body.present :is(#intro-card, .hint, .morebtn, .t4note, .swipehint, details.about, .vgrid p, #hexamples) { display: none !important; }
+body.present .sub { font-size: 17px; }
+body.present h1 { font-size: 36px; }
+body.present h2 { font-size: 21px; margin-bottom: 10px; }
+body.present .why { font-size: 15px; }
+body.present svg text { font-size: 12.5px; }
 .card, #medtitle, #whybody { scroll-margin-top: calc(var(--tbh, 84px) + 12px); }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 22px; margin-bottom: 18px; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; position: sticky; top: 0; z-index: 5;
   background: var(--page); padding: 10px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
 @media (max-width: 600px), (max-height: 600px) { .controls { position: static; } .card, #medtitle, #whybody { scroll-margin-top: 12px; } }   /* phones, and short screens such as a 720p projector at 150% zoom, where a pinned toolbar would cover a third of the view */
 .ctl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); }
-.controls select { max-width: 200px; }
+.controls select { max-width: 280px; }
 .ctl[hidden] { display: none; }
 .t6controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; }
 .why { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -64,11 +87,14 @@ h2 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
 .why td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-2); }
 .why td.m { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .why .badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--border); margin-top: 3px; font-weight: 500; }
-.why .badge.dis { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.why .badge.dis { color: var(--ink); border-color: var(--ink-2); font-weight: 600; }
 .why .ranks { font-size: 12px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .why a { color: var(--link); cursor: pointer; text-decoration: underline; }
-.why .vbar { display: inline-block; width: 70px; height: 8px; border-radius: 2px; background: var(--grid); vertical-align: middle; position: relative; }
+.why .vbar { display: inline-block; width: 70px; height: 10px; border-radius: 2px; background: var(--grid); vertical-align: middle; position: relative; }
 .why .vbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--ink-2); }
+.why .vbar i.v-holds { background: var(--holds); } .why .vbar i.v-partly { background: var(--partly); } .why .vbar i.v-breaks { background: var(--breaks); }
+.why .vnum { font-weight: 600; color: var(--ink); }
+.why .ranks.v-holds { color: var(--holds); font-weight: 600; } .why .ranks.v-partly { color: var(--partly); font-weight: 600; } .why .ranks.v-breaks { color: var(--breaks); font-weight: 600; }
 .btn { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; }
 .checksrow { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
 .checksrow > div { min-width: 0; max-width: 100%; }
@@ -131,11 +157,26 @@ table.match td.diag { font-weight: 700; color: var(--ink); outline: 1.5px solid 
 .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
 .seg button { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 0; padding: 6px 12px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--axis); }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 500; }
+.btn:focus-visible, .seg button:focus-visible, .morebtn:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 6px 8px; }
 .grids { display: flex; flex-wrap: wrap; gap: 20px 28px; }
 .gridbox h3 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
 .gridbox .legend { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.slopes { display: flex; flex-wrap: wrap; gap: 18px 26px; }
+.slopebox { min-width: 0; }
+.slopebox h3 { font-size: 13px; font-weight: 600; margin: 0 0 2px; }
+.slopebox .stat { font-size: 12px; margin: 0 0 4px; color: var(--ink-2); }
+.slopebox path.hit { cursor: pointer; }
+.pcarow { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start; }
+.pcarow > div { min-width: 0; max-width: 100%; }
+.pcarow > div:first-child { flex: 1 1 520px; }
+.pcarow > div:last-child { flex: 0 1 auto; }
+#pcacorr h3 { font-size: 13px; font-weight: 600; margin: 4px 0 6px; }
+#pcacorr table { border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#pcacorr th { font-weight: 500; color: var(--ink-2); padding: 4px 6px; text-align: right; white-space: nowrap; }
+#pcacorr td { width: 52px; height: 34px; text-align: center; border: 2px solid var(--surface); border-radius: 4px; }
+#pcacorr p { font-size: 12px; color: var(--muted); max-width: 340px; margin: 8px 0 0; }
 .row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
 @media (max-width: 900px) { .row { grid-template-columns: minmax(0, 1fr); } }
 .methodrow { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 2px; }
@@ -155,7 +196,7 @@ svg text { fill: var(--muted); font-size: 11px; }
 .detail th { color: var(--muted); font-weight: 500; }
 .empty { color: var(--muted); }
 .card { position: relative; }
-.exporting :is(.why a, h2, .hint, .t4note, details, .empty, button, select, input, label, .seg, .ctl, .t3controls, .t6controls, .methodrow, .svgbtn) { display: none !important; }
+.exporting :is(.why a, h2, .hint, .morebtn, .t4note, details, .empty, button, select, input, label, .seg, .ctl, .t3controls, .t6controls, .methodrow, .svgbtn) { display: none !important; }
 .svgbtn { position: absolute; top: 12px; right: 12px; font-size: 11.5px; padding: 2px 8px; color: var(--ink-2); }
 .card > h2 { padding-right: 84px; }
 #tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
@@ -203,7 +244,7 @@ details summary { cursor: pointer; font-weight: 600; }
 </head>
 <body>
 <main>
-  <h1>Where Explanations Disagree</h1>
+  <div class="titlerow"><h1>Where Explanations Disagree</h1><button class="btn" id="presentbtn" aria-pressed="false" title="Hide explanatory text and enlarge type for a projector">Present mode</button></div>
   <p class="sub"><span id="intro">GPT-2 small on indirect object identification (IOI).</span> Four ways of scoring the 144 attention heads, compared with activation patching: <span id="refdesc">the drop in logit(IO) − logit(S) when a head's output is replaced by its output on a corrupted prompt with three fresh names</span>. <span id="nprompts"></span></p>
   <p id="err"></p>
   <details class="card intro" id="intro-card" open>
@@ -231,7 +272,7 @@ details summary { cursor: pointer; font-weight: 600; }
         </dl>
         <h3>On this page</h3>
         <ol class="toc">
-          <li><a href="#gridscard">Where each method points</a></li>
+          <li><a href="#gridscard">Where each method points</a> · <a href="#slopecard">how it reorders the top heads</a> · <a href="#pcacard">which methods rank alike</a></li>
           <li><a href="#scattercard">Which heads they disagree on</a></li>
           <li><a href="#why">Why they disagree</a> · <a href="#checks">all heads</a> · <a href="#interact">interactions</a></li>
           <li><a href="#attention">Where a head looks</a> · <a href="#map">where attention should be read</a></li>
@@ -275,6 +316,20 @@ details summary { cursor: pointer; font-weight: 600; }
     <h2>Where does each method put importance?</h2>
     <p class="hint" id="t1hint">Layer × head grids. Rank mode colors each head by its rank of |score| within its method, in the five bands shown under each grid, so methods with different units stay comparable. "Best pair" is a head's highest attention across six IOI positions (final token → IO, S1, S2; S2 → S1 and the token after S1; the token after S1 → S1), so it uses knowledge of where the names are. Dots mark heads from the Wang et al. (2023) circuit. Click a cell to select a head everywhere.</p>
     <div class="grids" id="grids"></div>
+  </section>
+
+  <section class="card" id="slopecard">
+    <h2>How does each method reorder the heads patching finds important?</h2>
+    <p class="hint" id="slopehint">Each panel joins a head's rank under activation patching (left) to its rank under one method (right), for the heads in either top 15. Both axes are on a log scale, so two lines with the same slope are the same factor apart. Colored lines are at least 2× apart, the rule the assumption checks use: red when the method ranks the head lower than patching does, blue when higher. Follows the patching setting and name order. Click a line to select its head.</p>
+    <div class="slopes" id="slopes"></div>
+    <div class="keys" id="slopekeys"></div>
+  </section>
+
+  <section class="card" id="pcacard">
+    <h2>Which methods rank the heads alike?</h2>
+    <p class="hint" id="pcahint">Each dot is a head, placed by a principal component analysis (PCA) of its five ranks: the four methods and activation patching, each as −log₂ rank (so right means more important) and standardized. Each arrow is one score. Arrows that point the same way rank heads alike, and the angle between two arrows approximates how strongly their ranks correlate. A linear projection is used on purpose: with 144 heads and five scores, PCA keeps directions and distances readable, which t-SNE and UMAP do not. Follows the patching setting and name order. Click a dot to select its head.</p>
+    <p class="stat" id="pcastat"></p>
+    <div class="pcarow"><div><div id="pca"></div><div class="keys" id="pcakeys"></div></div><div id="pcacorr"></div></div>
   </section>
 
   <div class="row">
@@ -427,7 +482,7 @@ details summary { cursor: pointer; font-weight: 600; }
   <div class="tbtns"><button class="btn" id="tmin" aria-expanded="true">Hide text</button><button class="btn" id="tback">Back</button><button class="btn" id="tnext">Next</button><button class="btn" id="tclose">Close</button></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="vendor/d3.min.js"></script>
 <script>
 const REFS_IOI = {
   noise_abc: { name: "Noising, ABC corruption (default)", short: "noising, ABC",
@@ -914,6 +969,18 @@ const NOTES = () => {
       scope, causal: "Only activation patching is an intervention. Attention and DLA describe the clean run; attribution patching estimates patching from a gradient.",
       leaves: ioi ? "MLPs, the embeddings, and anything below head level (queries, keys, values). Per-prompt variation is averaged away here." : "MLPs (which do much of the comparison in this task), the embeddings, and per-prompt variation.",
       fails: "Rank colors hide how close two heads are; check the scatter's intervals before reading a one-band difference." },
+    slopecard: { unit: "Each line is a head in the top 15 of patching or of the method: its patching rank (left) joined to its rank under the method (right), on log axes.",
+      evidence: "The 2× rule is the one the assumption checks use to call a head misranked; nothing here is hand-labelled.",
+      scope: `${scope}; the name-order filter and the patching setting change both ends.`,
+      causal: "Only the left axis comes from an intervention; a long line says the two scores disagree, not which one is right.",
+      leaves: "Heads outside both top 15s, the size of the scores, and rank uncertainty (see the scatter's intervals).",
+      fails: "At the top of a log axis one place can be a 2× gap (rank 1 against rank 2), so a short colored line near the top is a small disagreement; the tooltip gives both ranks. Unlike the checks card, heads with patching effects below 2% of the largest are not left out here." },
+    pcacard: { unit: "Each dot is a head placed by the first two principal components of its five standardized −log₂ ranks; each arrow is one score's correlation with the two components.",
+      evidence: "A plain PCA computed in the page from the same ranks as the other cards; the readout gives how much variance the two components keep and how far the arrows can be off.",
+      scope: `${scope}; the name-order filter and the patching setting change the patching ranks and so the whole projection.`,
+      causal: "None. Arrow angles describe how the scores co-vary over heads, not which score is right.",
+      leaves: "The remaining components (the readout says how much variance they hold) and the size of the scores. Ranks below the top few dozen are noisy, and the log scale already shrinks them.",
+      fails: "Two arrows can look close in two dimensions and still differ in the components not shown; trust the readout's error bound, and the slopegraphs and scatter for single heads." },
     scattercard: { unit: "Each dot is a head: its rank under the chosen method (x) against its rank under patching (y). Agreement is Spearman on |score| over 144 heads.",
       evidence: "Stage colors follow the published circuit roles.", scope: `${scope}; the name-order filter and the patching setting change both axes.`,
       causal: "Agreement with patching is a correlation between two scores, not a causal claim about a head.",
@@ -1087,7 +1154,8 @@ function checkVerdict(c, holm) {
 }
 const minus = t => String(t).replace(/^-/, "\u2212");
 const dgFor = () => (TASK.orders && state.cond !== "all" && DG.by_order) ? { ...DG, ...DG.by_order[state.cond] } : DG;
-const level = v => v == null ? "" : v < 0.3 ? "holds" : v <= 0.5 ? "partly breaks" : "breaks";   // above 0.5 = broken, the cutoff the tables count
+const level = v => v == null ? "" : v < 0.3 ? "holds" : v <= 0.5 ? "partly breaks" : "breaks";
+const vcls = v => v == null ? "" : v < 0.3 ? "v-holds" : v <= 0.5 ? "v-partly" : "v-breaks";   // above 0.5 = broken, the cutoff the tables count
 const pct = x => `${Math.round(100 * x)}%`;
 function checkText(c, i, G) {
   const E = G.effects, F = E.full[i], f0 = d3.format("+.2f"), f = v => Math.abs(v) < 0.005 ? "0.00" : f0(v), small = Math.abs(F) < 0.02 * d3.max(E.full, Math.abs);
@@ -1150,7 +1218,7 @@ function drawWhy() {
     tr.append("td").attr("class", "m").html(`${r.c.label()}${sub ? ` <span class="ranks">(${sub})</span>` : ""}<br><span class="ranks">${r.c.method === "denoise" ? `denoising rank ${r.rM} · noising rank ${rP[i]}` : `rank ${r.rM} · patching ${rP[i]}`}</span><br>` +
       `<span class="badge ${r.dis ? "dis" : ""}">${r.small ? "too small to judge" : r.dis ? "disagrees" : "agrees"}</span>`);
     tr.append("td").text(r.c.assume());
-    tr.append("td").html(r.v == null ? `<span class="ranks">not measured</span>` : `<span class="vbar"><i style="width:${Math.round(70 * r.v)}px"></i></span> ${r.v.toFixed(2)}<br><span class="ranks">${level(r.v)}</span>`);
+    tr.append("td").html(r.v == null ? `<span class="ranks">not measured</span>` : `<span class="vbar"><i class="${vcls(r.v)}" style="width:${Math.round(70 * r.v)}px"></i></span> <span class="vnum">${r.v.toFixed(2)}</span><br><span class="ranks ${vcls(r.v)}">${level(r.v)}</span>`);
     const td = tr.append("td").text(r.text + " ");
     if (r.c.link) td.append("a").text(r.c.linkText).on("click", () => document.getElementById(r.c.link).scrollIntoView({ behavior: "smooth" }));
   }
@@ -1260,7 +1328,7 @@ function drawChecks() {
         tb.append("tr").attr("data-check", c.v).attr("data-model", r.key).attr("class", i === 0 ? "grp" : null).html(
           (i === 0 ? `<th style="text-align:left" rowspan="${rows.length}">${CHECK_NAME[c.method]} <span class="ranks">(${CHECK_SHORT[c.v]})</span></th>` : "") +
           `<td class="mdl">${r.name}</td><td class="cnt">${cnt(r.c)}</td><td>${pf(r.c ? r.c.fisher_p_one_sided : null)}</td>` +
-          `<td class="${r.h != null && r.h < 0.05 ? "diag" : ""}">${pf(r.h)}</td><td class="vd${changed ? " chg" : ""}">${changed ? "changed: " : ""}${r.v.text}</td>`);
+          `<td class="${r.h != null && r.h < 0.05 ? "diag" : ""}">${pf(r.h)}</td><td class="vd vd-${r.v.k}${changed ? " chg" : ""}">${changed ? "changed: " : ""}${r.v.text}</td>`);
       });
     }
     const fit = OM.filter(m => m.data[TASK_KEY].metric_clean_mean != null).map(m => `${m.name} ${minus(m.data[TASK_KEY].metric_clean_mean.toFixed(2))} clean, ${minus(m.data[TASK_KEY].metric_corrupt_mean.toFixed(2))} corrupted`);
@@ -1905,6 +1973,155 @@ function exportCard(card) {
     render();
   }
 }
+// ---------- rank slopegraphs: patching rank → each method's rank, heads in either top 15 ----------
+const SLOPE_K = 15;
+function drawSlopes() {
+  const el = d3.select("#slopes"); if (el.empty() || !stats) return; el.selectAll("*").remove();
+  const ms = METHODS.filter(m => m.grid !== false && m.key !== "truth" && !m.cell && !m.baseline);
+  const pr = stats.rank.truth, width = el.node().clientWidth, gap = 26;
+  const cols = width >= 1000 ? 4 : width >= 520 ? 2 : 1, W = Math.floor((width - (cols - 1) * gap) / cols);
+  const Hh = Math.round(Math.min(340, Math.max(260, W * 1.15))), m = { l: 34, r: 34, t: 26, b: 10 };
+  const y = d3.scaleLog().domain([1, 144]).range([m.t, Hh - m.b]), xl = m.l, xr = W - m.r;
+  const ticks = [1, 2, 5, 10, 20, 50, 144];
+  const kind = (a, b) => b >= 2 * a ? "under" : a >= 2 * b ? "over" : "agree";   // a = patching rank, b = method rank; "under": the method ranks it at least 2× lower
+  const colr = { under: "var(--div-neg)", over: "var(--div-pos)", agree: "var(--axis)" };
+  for (const meth of ms) {
+    const mr = stats.rank[meth.key];
+    const pool = d3.range(NH).filter(i => pr[i] <= SLOPE_K || mr[i] <= SLOPE_K);
+    const nUnder = pool.filter(i => pr[i] <= SLOPE_K && kind(pr[i], mr[i]) === "under").length;
+    const nOver = pool.filter(i => mr[i] <= SLOPE_K && kind(pr[i], mr[i]) === "over").length;
+    const box = el.append("div").attr("class", "slopebox").style("width", W + "px");
+    box.append("h3").text(meth.name);
+    box.append("p").attr("class", "stat").html(`<b>${nUnder}</b> of patching's top ${SLOPE_K} ranked ≥2× lower · <b>${nOver}</b> of its own top ${SLOPE_K} ranked ≥2× lower by patching`);
+    const svg = box.append("svg").attr("width", W).attr("height", Hh).attr("role", "img")
+      .attr("aria-label", `${meth.name}: ${nUnder} of patching's top ${SLOPE_K} heads are ranked at least 2 times lower, and ${nOver} of the method's own top ${SLOPE_K} are ranked at least 2 times lower by patching`);
+    svg.append("g").attr("class", "gridline").selectAll("line").data(ticks).join("line").attr("x1", xl).attr("x2", xr).attr("y1", d => y(d)).attr("y2", d => y(d));
+    for (const [x, anchor, dx] of [[xl, "end", -6], [xr, "start", 6]]) {
+      svg.append("line").attr("x1", x).attr("x2", x).attr("y1", y(1)).attr("y2", y(144)).attr("stroke", "var(--axis)");
+      svg.append("g").selectAll("text").data(ticks).join("text").attr("x", x + dx).attr("y", d => y(d) + 4).attr("text-anchor", anchor).text(d => d);
+    }
+    svg.append("text").attr("x", 2).attr("y", 12).style("fill", "var(--ink-2)").text("patching");
+    svg.append("text").attr("x", W - 2).attr("y", 12).attr("text-anchor", "end").style("fill", "var(--ink-2)").text(meth.short);
+    const order = [...pool].sort((a, b) => (kind(pr[a], mr[a]) !== "agree") - (kind(pr[b], mr[b]) !== "agree"));
+    const path = i => `M${xl},${y(pr[i])}L${xr},${y(mr[i])}`;
+    svg.append("g").selectAll("path").data(order).join("path").attr("d", path).attr("fill", "none")
+      .attr("stroke", i => colr[kind(pr[i], mr[i])]).attr("stroke-width", 1.6).attr("stroke-linecap", "round")
+      .attr("opacity", i => state.sel != null && i !== state.sel ? 0.45 : 1);
+    if (state.sel != null) {
+      const i = state.sel, g = svg.append("g").attr("pointer-events", "none");
+      g.append("path").attr("d", path(i)).attr("fill", "none").attr("stroke", "var(--surface)").attr("stroke-width", 6);
+      g.append("path").attr("d", path(i)).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2.6).attr("stroke-linecap", "round");
+      for (const [x, r, anchor, dx] of [[xl, pr[i], "start", 6], [xr, mr[i], "end", -6]]) {
+        g.append("circle").attr("cx", x).attr("cy", y(r)).attr("r", 4).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 1.5);
+        g.append("text").attr("x", x + dx).attr("y", y(r) + (r <= 2 ? 14 : -7)).attr("text-anchor", anchor).style("fill", "var(--ink)").style("font-weight", 600).style("stroke", "var(--surface)").style("stroke-width", 3).style("paint-order", "stroke").text(`${lab(i)} · ${r}`);
+      }
+    }
+    svg.append("g").selectAll("path").data([...new Set([...pool, ...(state.sel != null ? [state.sel] : [])])]).join("path").attr("class", "hit")
+      .attr("d", path).attr("fill", "none").attr("stroke", "transparent").attr("stroke-width", 9)
+      .on("mousemove", (ev, i) => showTip(ev, `<b>Head ${lab(i)}</b> <span class="muted">${roleText(i)}</span><br>patching rank ${pr[i]} → ${meth.short} rank ${mr[i]}`))
+      .on("mouseleave", hideTip).on("click", (ev, i) => select(i));
+  }
+  d3.select("#slopekeys").html(
+    `<span><svg width="22" height="10"><line x1="1" x2="21" y1="5" y2="5" stroke="var(--div-neg)" stroke-width="2"/></svg>Method ranks it at least 2× lower than patching</span>` +
+    `<span><svg width="22" height="10"><line x1="1" x2="21" y1="5" y2="5" stroke="var(--div-pos)" stroke-width="2"/></svg>At least 2× higher</span>` +
+    `<span><svg width="22" height="10"><line x1="1" x2="21" y1="5" y2="5" stroke="var(--axis)" stroke-width="2"/></svg>Within 2×</span>`);
+}
+
+// ---------- PCA biplot of the five rank vectors (heads as points, scores as arrows) ----------
+function eigSym(A) {   // Jacobi rotation for a small symmetric matrix; returns eigenvalues (descending) and unit eigenvectors as columns
+  const n = A.length, a = A.map(r => [...r]), V = A.map((r, i) => r.map((_, j) => +(i === j)));
+  for (let sweep = 0; sweep < 100; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] ** 2;
+    if (off < 1e-20) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(a[p][q]) < 1e-15) continue;
+      const th = (a[q][q] - a[p][p]) / (2 * a[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), sn = t * c;
+      for (let k = 0; k < n; k++) { const akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - sn * akq; a[k][q] = sn * akp + c * akq; }
+      for (let k = 0; k < n; k++) { const apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - sn * aqk; a[q][k] = sn * apk + c * aqk; }
+      for (let k = 0; k < n; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - sn * vkq; V[k][q] = sn * vkp + c * vkq; }
+    }
+  }
+  const order = d3.range(n).sort((i, j) => a[j][j] - a[i][i]);
+  return { values: order.map(i => a[i][i]), vectors: order.map(i => V.map(r => r[i])) };
+}
+function rankPCA() {
+  const keys = [...METHODS.filter(m => m.grid !== false && m.key !== "truth" && !m.cell && !m.baseline).map(m => m.key), "truth"];
+  const cols = keys.map(k => { const x = Array.from(stats.rank[k], r => -Math.log2(r)), mu = d3.mean(x), sd = d3.deviation(x) * Math.sqrt((x.length - 1) / x.length); return x.map(v => (v - mu) / sd); });
+  const n = NH, C = keys.map((_, i) => keys.map((_, j) => d3.sum(d3.range(n), h => cols[i][h] * cols[j][h]) / n));
+  const { values, vectors } = eigSym(C);
+  for (const [j, sgn] of [[0, d3.sum(vectors[0])], [1, vectors[1][keys.length - 1]]]) if (sgn < 0) vectors[j] = vectors[j].map(v => -v);   // PC1: right = important to every score; PC2: patching points up
+  const scores = d3.range(n).map(h => [0, 1].map(j => d3.sum(keys, (_, i) => cols[i][h] * vectors[j][i])));
+  const load = keys.map((_, i) => [0, 1].map(j => vectors[j][i] * Math.sqrt(values[j])));   // correlation of each score with each component
+  let err = 0; for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) err = Math.max(err, Math.abs(C[i][j] - (load[i][0] * load[j][0] + load[i][1] * load[j][1])));
+  const tot = d3.sum(values);
+  return { keys, C, values, explained: values.map(v => v / tot), scores, load, err };
+}
+function drawPCA() {
+  const el = d3.select("#pca"); if (el.empty() || !stats) return; el.selectAll("*").remove();
+  const R = rankPCA(), name = k => METHODS.find(m => m.key === k).short, pct = v => `${Math.round(100 * v)}%`;
+  const W = Math.max(300, Math.min(680, el.node().clientWidth)), m = { l: 30, r: 78, t: 14, b: 34 };
+  // arrows are drawn at a fixed share of the point cloud's reach; both axes share one scale so angles stay true
+  const reach = d3.max(R.scores, s => Math.hypot(s[0], s[1])), aLen = reach * 0.8;
+  const xs = [...R.scores.map(s => s[0]), ...R.load.map(l => l[0] * aLen * 1.3), 0], ys = [...R.scores.map(s => s[1]), ...R.load.map(l => l[1] * aLen * 1.15), 0];
+  const [x0, x1] = d3.extent(xs), [y0, y1] = d3.extent(ys), padX = (x1 - x0) * 0.04, padY = (y1 - y0) * 0.06;
+  const k = (W - m.l - m.r) / (x1 - x0 + 2 * padX), Hh = Math.round(Math.min(W * 0.95, (y1 - y0 + 2 * padY) * k + m.t + m.b));
+  const ky = Math.min(k, (Hh - m.t - m.b) / (y1 - y0 + 2 * padY)), kk = Math.min(k, ky);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, halfX = (W - m.l - m.r) / 2 / kk, halfY = (Hh - m.t - m.b) / 2 / kk;
+  const x = d3.scaleLinear().domain([cx - halfX, cx + halfX]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([cy - halfY, cy + halfY]).range([Hh - m.b, m.t]);
+  const ext = halfX, yspan = halfY;
+  const svg = el.append("svg").attr("width", W).attr("height", Hh).attr("role", "img")
+    .attr("aria-label", `PCA of the five rank vectors: first component ${pct(R.explained[0])} of the variance, second ${pct(R.explained[1])}`);
+  svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--grid)");
+  svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", Hh - m.b).attr("stroke", "var(--grid)");
+  svg.append("text").attr("x", W - m.r).attr("y", Hh - 10).attr("text-anchor", "end").text(W < 460 ? `PC1, ${pct(R.explained[0])}: important to all →` : `PC1, ${pct(R.explained[0])} of variance: important to every score →`);
+  svg.append("text").attr("transform", `translate(12,${m.t}) rotate(-90)`).attr("text-anchor", "end").text(`PC2, ${pct(R.explained[1])} of variance`);
+  const col = i => role[i] ? css(`--${STAGE_OF[role[i]]}`) : css("--other");
+  const order = d3.range(NH).sort((a, b) => (!!role[a] - !!role[b]) || (a === state.sel) - (b === state.sel));
+  svg.append("g").selectAll("circle").data(order).join("circle")
+    .attr("cx", i => x(R.scores[i][0])).attr("cy", i => y(R.scores[i][1])).attr("r", i => i === state.sel ? 7 : role[i] ? 5 : 3.5)
+    .attr("fill", col).attr("stroke", i => i === state.sel ? "var(--ring)" : "var(--surface)").attr("stroke-width", i => i === state.sel ? 2.2 : 1.2);
+  const ga = svg.append("g").attr("pointer-events", "none");
+  ga.append("defs").selectAll("marker").data(["ink", "ink-2"]).join("marker").attr("id", d => `pcaarrow-${d}`).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5)
+    .attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto-start-reverse").append("path").attr("d", "M0,0L10,5L0,10z").attr("fill", d => `var(--${d})`);
+  const lbl = R.keys.map((k, i) => ({ k, i, px: x(R.load[i][0] * aLen * 1.12), py: y(R.load[i][1] * aLen * 1.12) + 4 })).sort((a, b) => a.py - b.py);
+  lbl.forEach((L, j) => { for (const P of lbl.slice(0, j)) if (Math.abs(P.px - L.px) < 90 && L.py < P.py + 13) L.py = P.py + 13; });   // one pass, top to bottom: labels only move down, so none can overlap
+  lbl.forEach(({ k, i, px, py }) => {
+    const [lx, ly] = R.load[i], tx = x(lx * aLen), ty = y(ly * aLen), isP = k === "truth", c = isP ? "ink" : "ink-2";
+    ga.append("line").attr("x1", x(0)).attr("y1", y(0)).attr("x2", tx).attr("y2", ty).attr("stroke", `var(--${c})`).attr("stroke-width", isP ? 2.4 : 1.6).attr("marker-end", `url(#pcaarrow-${c})`);
+    ga.append("text").attr("x", px).attr("y", py).attr("text-anchor", lx >= 0 ? "start" : "end").style("fill", `var(--${c})`).style("font-weight", isP ? 700 : 600)
+      .style("stroke", "var(--surface)").style("stroke-width", 3).style("paint-order", "stroke").text(isP ? "Act. patching" : name(k));
+  });
+  if (state.sel != null) svg.append("text").attr("x", x(R.scores[state.sel][0]) + 9).attr("y", y(R.scores[state.sel][1]) - 8).style("fill", "var(--ink)").style("font-weight", 600)
+    .style("stroke", "var(--surface)").style("stroke-width", 3).style("paint-order", "stroke").text(lab(state.sel));
+  const del = d3.Delaunay.from(d3.range(NH), i => x(R.scores[i][0]), i => y(R.scores[i][1]));
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", Hh - m.t - m.b).attr("fill", "transparent").style("cursor", "pointer")
+    .on("mousemove", ev => { const [px, py] = d3.pointer(ev), i = del.find(px, py);
+      if (Math.hypot(x(R.scores[i][0]) - px, y(R.scores[i][1]) - py) > 20) return hideTip();
+      showTip(ev, `<b>Head ${lab(i)}</b> <span class="muted">${roleText(i)}</span><br>` + R.keys.map(k => `${k === "truth" ? "Act. patching" : name(k)} rank ${stats.rank[k][i]}`).join("<br>")); })
+    .on("mouseleave", hideTip)
+    .on("click", ev => { const [px, py] = d3.pointer(ev), i = del.find(px, py); if (Math.hypot(x(R.scores[i][0]) - px, y(R.scores[i][1]) - py) <= 20) select(i); });
+  const pIdx = R.keys.length - 1, sP = Math.sign(R.load[pIdx][1]);
+  const near = R.keys.filter((k, i) => i !== pIdx && R.load[i][1] * sP >= 0.15).map(name), far = R.keys.filter((k, i) => i !== pIdx && R.load[i][1] * sP <= -0.15).map(name);
+  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  d3.select("#pcastat").html(`The first two components keep <b>${pct(R.explained[0])}</b> and <b>${pct(R.explained[1])}</b> of the variance; the arrows reproduce every correlation between two scores to within <b>${R.err.toFixed(2)}</b>.` +
+    (near.length || far.length ? `<br>Along PC2, patching sits with ${near.length ? list(near) : "no method"}${far.length ? `; ${list(far)} point${far.length === 1 ? "s" : ""} the other way` : ""}.` : ""));
+  const short = k => k === "truth" ? "Act. patching" : name(k), ramp = d3.scaleSequential(seqRamp()).domain([0, 1]);
+  const ct = d3.select("#pcacorr").html("").append("div");
+  ct.append("h3").text("Correlation between scores (−log₂ rank, 144 heads)");
+  const tb = ct.append("div").attr("class", "tscroll").append("table").attr("id", "pcatbl");
+  tb.append("tr").html("<th></th>" + R.keys.map(k => `<th style="text-align:center">${short(k)}</th>`).join(""));
+  const relL = c => { const { r, g, b } = d3.rgb(c), f = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const contrast = (a, b) => { const [x, y] = [relL(a), relL(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const ink = css("--ink"), surf = css("--surface");
+  let tEnd = 1; while (tEnd > 0 && contrast(ramp(tEnd), ink) < 4.6) tEnd -= 0.02;   // the strongest ramp color that ink text can still sit on (WCAG AA)
+  const cellBg = d3.scaleLinear().domain([0, 1]).range([surf, ramp(tEnd)]).interpolate(d3.interpolateLab).clamp(true);   // one monotonic scale from the surface to that color, so a higher correlation is always a stronger blue
+  R.keys.forEach((k, i) => tb.append("tr").html(`<th>${short(k)}</th>` + R.keys.map((_, j) => { const v = R.C[i][j];
+    return i === j ? `<td style="background:var(--grid);color:var(--muted)">1</td>` : `<td style="background:${cellBg(v)};color:var(--ink)">${v.toFixed(2)}</td>`; }).join("")));
+  ct.append("p").text("Pearson correlation of the standardized −log₂ ranks, the numbers the arrows approximate. The row for Act. patching is each method's agreement with patching on this scale.");
+  d3.select("#pcakeys").html(Object.keys(STAGE_NAME).map(s => `<span><i class="sw" style="background:var(--${s})"></i>${STAGE_NAME[s]}</span>`).join("") +
+    `<span><i class="sw" style="background:var(--other)"></i>Other heads</span>`);
+}
+
 function addExportButtons() {
   for (const card of document.querySelectorAll("main section.card[id]")) {
     const b = document.createElement("button"); b.className = "btn svgbtn"; b.type = "button"; b.textContent = "Save SVG";
@@ -1916,7 +2133,7 @@ function addExportButtons() {
 
 function render() {
   if (state.cond !== lastCond) { if (state.cond !== "all") state.t3order = state.cond; lastCond = state.cond; }  // the global filter sets T3's order when it changes
-  stats = byCond[state.cond]; drawIntro(); drawGrids(); drawScatter(); drawDetail(); drawWhy(); drawChecks(); drawInteract(); drawAttention(); drawMap(); drawRefs(); drawGroups(); drawTemplates(); drawPrompts(); drawTable(); writeURL();
+  stats = byCond[state.cond]; drawIntro(); drawGrids(); drawSlopes(); drawPCA(); drawScatter(); drawDetail(); drawWhy(); drawChecks(); drawInteract(); drawAttention(); drawMap(); drawRefs(); drawGroups(); drawTemplates(); drawPrompts(); drawTable(); writeURL();
   const hi = document.getElementById("headin"); if (hi && document.activeElement !== hi) { hi.value = state.sel == null ? "" : lab(state.sel); hi.setAttribute("aria-invalid", "false"); }
   const hs = state.sel == null ? "" : `<a href="#why" aria-label="Why the methods agree or disagree about head ${lab(state.sel)}">see why</a>`;
   const hsEl = document.getElementById("headstatus"); if (hsEl && hsEl.innerHTML !== hs) hsEl.innerHTML = hs; }   // next to the box whichever way the head was picked; cleared when nothing is selected
@@ -2003,8 +2220,29 @@ Promise.all([d3.json(TASK.dataUrl), TASK.listsUrl ? d3.json(TASK.listsUrl) : Pro
   const setTbh = () => { const tb = document.querySelector(".controls"); if (tb) document.documentElement.style.setProperty("--tbh", tb.offsetHeight + "px"); };
   setTbh();
   let resizeTimer = null;    // redraw after the layout has settled (a phone turned sideways, a window resized), not on every resize event
-  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { setTbh(); drawScatter(); drawChecks(); drawInteract(); drawAttention(); drawMap(); drawRefs(); drawGroups(); drawTemplates(); drawPrompts(); }, 150); });
+  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { setTbh(); drawSlopes(); drawPCA(); drawScatter(); drawChecks(); drawInteract(); drawAttention(); drawMap(); drawRefs(); drawGroups(); drawTemplates(); drawPrompts(); }, 150); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  // card notes show two lines with a "more" link; present mode hides them and enlarges the type for a projector
+  const fitHints = () => document.querySelectorAll(".card p.hint").forEach(p => {
+    if (!p.classList.contains("clamp")) {
+      p.classList.add("clamp");
+      const b = document.createElement("button"); b.className = "morebtn"; b.type = "button"; b.textContent = "more"; b.setAttribute("aria-expanded", "false");
+      b.addEventListener("click", () => { const o = p.classList.toggle("open"); b.textContent = o ? "less" : "more"; b.setAttribute("aria-expanded", String(o)); });
+      p.after(b);
+    }
+    const b = p.nextElementSibling; if (!b || !b.classList.contains("morebtn")) return;
+    if (p.classList.contains("open")) { b.hidden = false; return; }
+    b.hidden = p.scrollHeight <= p.clientHeight + 2;
+  });
+  let hintFrame = 0;
+  new MutationObserver(() => { cancelAnimationFrame(hintFrame); hintFrame = requestAnimationFrame(fitHints); }).observe(document.querySelector("main"), { childList: true, subtree: true, characterData: true });
+  addEventListener("resize", () => { cancelAnimationFrame(hintFrame); hintFrame = requestAnimationFrame(fitHints); });
+  fitHints();
+  d3.select("#presentbtn").on("click", function () {
+    const on = !document.body.classList.contains("present");
+    document.body.classList.toggle("present", on); this.setAttribute("aria-pressed", String(on));
+    dispatchEvent(new Event("resize"));
+  });
 }).catch(e => d3.select("#err").text(`Could not load ${TASK.dataUrl}. Serve the repo root with "python3 -m http.server" and open /frontend/. (${e})`));
 </script>
 </body>
