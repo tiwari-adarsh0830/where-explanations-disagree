@@ -21,7 +21,7 @@ from scipy.stats import spearmanr
 from transformer_lens import HookedTransformer
 
 lists = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "ioi_lists.json"))
-OUT = sys.argv[2] if len(sys.argv) > 2 else "ioi_v2_results.json"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "ioi_v3_results.json"
 PER_TEMPLATE = int(sys.argv[3]) if len(sys.argv) > 3 else 4
 random.seed(0); torch.manual_seed(0)
 t0 = time.time()
